@@ -198,7 +198,7 @@ export default {
       this.$emit('delete', this.attributeKey);
     },
     onCopy() {
-      this.$emit('copy', this.value);
+      this.$emit('copy', this.displayValue);
     },
     createCoreTicket() {
         window.open(`https://core.ishangry.com/api/ce-tracker/create-chatwoot-ticket/${this.conversationId}`, '_blank')
