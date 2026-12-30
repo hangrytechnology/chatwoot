@@ -16,6 +16,25 @@ RSpec.describe 'Session', type: :request do
       end
     end
 
+    context 'when password login is disabled' do
+      let!(:user) { create(:user, password: 'Password1!', account: account) }
+
+      around { |example| with_modified_env(DISABLE_PASSWORD_LOGIN: 'true') { example.run } }
+
+      it 'rejects valid passwords' do
+        post new_user_session_url, params: { email: user.email, password: 'Password1!' }, as: :json
+
+        expect(response).to have_http_status(:unauthorized)
+        expect(response.headers['access-token']).to be_blank
+      end
+
+      it 'still accepts the SSO token issued after Google login' do
+        post new_user_session_url, params: { email: user.email, sso_auth_token: user.generate_sso_auth_token }, as: :json
+
+        expect(response).to have_http_status(:success)
+      end
+    end
+
     context 'when the user is unconfirmed' do
       let!(:user) { create(:user, password: 'Password1!', account: account, skip_confirmation: false) }
 

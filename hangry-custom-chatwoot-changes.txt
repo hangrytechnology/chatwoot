@@ -57,3 +57,6 @@
       :title="'Conversation ID'"
       show-copy
     />
+
+5. Google-only login (env DISABLE_PASSWORD_LOGIN=true)
+ - search for password_login_disabled? and showPasswordLogin

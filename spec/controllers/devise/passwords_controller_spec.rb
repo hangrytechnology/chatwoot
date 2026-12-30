@@ -12,4 +12,25 @@ RSpec.describe 'Passwords Controller', type: :request do
     expect(user).to have_received(:send_reset_password_instructions).with(redirect_url: redirect_url, sso_account_id: '42')
     expect(response).to have_http_status(:ok)
   end
+
+  context 'when password login is disabled' do
+    around { |example| with_modified_env(DISABLE_PASSWORD_LOGIN: 'true') { example.run } }
+
+    it 'rejects reset requests' do
+      post user_password_path, params: { email: create(:user).email }, as: :json
+
+      expect(response).to have_http_status(:forbidden)
+    end
+
+    it 'does not sign in with a reset token' do
+      token = create(:user).send(:set_reset_password_token)
+
+      put user_password_path,
+          params: { reset_password_token: token, password: 'Password2!', password_confirmation: 'Password2!' },
+          as: :json
+
+      expect(response).to have_http_status(:forbidden)
+      expect(response.headers['access-token']).to be_blank
+    end
+  end
 end

@@ -6,6 +6,7 @@ class DeviseOverrides::PasswordsController < Devise::PasswordsController
 
   skip_before_action :require_no_authentication, raise: false
   skip_before_action :authenticate_user!, raise: false
+  before_action -> { head :forbidden if ChatwootApp.password_login_disabled? }, only: [:create, :update]
 
   def create
     unless params[:redirect_url].nil? || params[:redirect_url].is_a?(String)

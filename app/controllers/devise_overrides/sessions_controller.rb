@@ -20,6 +20,7 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
     return handle_mfa_setup_verification if mfa_setup_verification_request?
     return handle_mfa_verification if mfa_verification_request?
     return handle_sso_authentication if sso_authentication_request?
+    return render_create_error_bad_credentials if ChatwootApp.password_login_disabled?
     return if password_pre_auth_intercepted?
 
     # Only proceed with standard authentication if no MFA is required

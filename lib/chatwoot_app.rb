@@ -33,6 +33,10 @@ module ChatwootApp
     @custom ||= root.join('custom').exist?
   end
 
+  def self.password_login_disabled?
+    ActiveModel::Type::Boolean.new.cast(ENV.fetch('DISABLE_PASSWORD_LOGIN', false))
+  end
+
   def self.help_center_root
     ENV.fetch('HELPCENTER_URL', nil) || ENV.fetch('FRONTEND_URL', nil)
   end
