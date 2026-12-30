@@ -25,6 +25,17 @@ RSpec.describe 'Devise::Mailer' do
       end
     end
 
+    context 'when password login is disabled' do
+      let(:inviter_val) { create(:user, :administrator, skip_confirmation: true, account: account) }
+
+      it 'links invitations to the login page' do
+        with_modified_env(DISABLE_PASSWORD_LOGIN: 'true') do
+          expect(mail_body).to include('/app/login')
+          expect(mail_body).not_to include('app/auth/password/edit')
+        end
+      end
+    end
+
     context 'with SAML enabled account' do
       let(:saml_settings) { create(:account_saml_settings, account: account) }
 
