@@ -32,6 +32,7 @@ describe('GoogleOAuthButton.vue', () => {
     );
     expect(params.get('response_type')).toBe('code');
     expect(params.get('scope')).toBe('email profile');
+    expect(params.get('prompt')).toBe('select_account');
     expect(params.has('state')).toBe(false);
   });
 

@@ -25,6 +25,7 @@ export default {
         redirect_uri: redirectUri,
         response_type: responseType,
         scope: scope,
+        prompt: 'select_account',
       };
       if (this.redirectUrl) {
         query.state = this.redirectUrl;
